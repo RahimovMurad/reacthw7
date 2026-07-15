@@ -1,0 +1,357 @@
+* {
+  margin: 0;
+  padding: 0;
+  font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+:root {
+  /* Backgrounds */
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-header: #ffffff;
+  --bg-hover: #f3f4f6;
+  --bg-info: #eff6ff;
+  --bg-success: #f0fdf4;
+  --bg-placeholder: #fafafa;
+
+  /* Text */
+  --text-primary: #111827;
+  --text-secondary: #4f5155;
+  --text-light: #9ca3af;
+  --text-success: #15803d;
+
+  /* Borders */
+  --border: #aaaaaa98;
+  --border-divider: #f1f5f9;
+  --border-info: #bfdbfe;
+  --border-success: #bbf7d0;
+  --border-placeholder: #d1d5db;
+
+  /* Brand Color */
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+
+  /* Navigation */
+  --nav-inactive: #4b5563;
+
+  /* Shadows */
+  --shadow-small: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-middle: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-large: 0 4px 24px rgba(15, 23, 42, 0.08);
+
+  /* Border Radius */
+  --radius-small: 6px;
+  --radius-middle: 10px;
+  --radius-large: 16px;
+}
+
+/* #region Header */
+.header {
+  padding: 24px 64px;
+  display: flex;
+  justify-content: space-between;
+  box-shadow: var(--shadow-large);
+  border-bottom: 2px solid var(--border);
+}
+
+.headerIconContainer {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.headerText {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.headerNavigation {
+  display: flex;
+  gap: 20px;
+}
+
+.header_nav {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  text-decoration: none;
+  color: var(--nav-inactive);
+  font-weight: 500;
+  transition: all 0.25s;
+  border-radius: var(--radius-large);
+  outline: none;
+}
+
+.header_nav:hover {
+  color: var(--primary-hover);
+  background-color: var(--bg-hover);
+}
+
+.header_nav::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -4px;
+
+  height: 2px;
+  background: var(--primary);
+
+  border-radius: 999px;
+
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: all 0.3s;
+}
+
+.active {
+  color: var(--primary);
+}
+
+.active::after {
+  transform: scaleX(1);
+}
+/* #endregion Header */
+
+/* #region Home */
+.home {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 70vh;
+  gap: 16px;
+}
+.homeIcon {
+  width: 82px;
+  height: 82px;
+  color: var(--primary);
+}
+.homeMainText {
+  color: var(--text-primary);
+}
+.homeSecondaryText {
+  color: var(--text-secondary);
+  text-wrap: wrap;
+  text-align: center;
+  font-size: 16px;
+}
+/* #endregion Home */
+
+/* #region NotFound */
+.notFoundCode {
+  font-size: 64px;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 2px;
+}
+
+.homeButton {
+  margin-top: 8px;
+  padding: 10px 24px;
+  border: none;
+  border-radius: var(--radius-middle);
+  background-color: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: var(--shadow-small);
+  transition: all 0.25s;
+}
+
+.homeButton:hover {
+  background-color: var(--primary-hover);
+  box-shadow: var(--shadow-middle);
+}
+.homeButton:active {
+  transform: scale(0.97);
+}
+/* #endregion NotFound */
+
+/* #region Pages */
+.pageContainer {
+  margin: 36px 64px;
+  width: 50%;
+}
+
+.pageTitle {
+  color: var(--text-primary);
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.pageDescription {
+  color: var(--text-secondary);
+}
+
+.queryTextContainer {
+  background-color: #c7d8fd86;
+  width: fit-content;
+  padding: 8px;
+  border-radius: var(--radius-small);
+}
+.queryTextKey {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.queryTextValue {
+  color: #2563eb;
+  font-weight: 500;
+}
+.queryDescriptionContainer {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.queryDescription {
+  background-color: rgba(202, 202, 202, 0.438);
+  padding: 6px;
+  border-radius: var(--radius-small);
+}
+/* #endregion Pages */
+
+/* #region Book */
+
+.bookContainer {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(128, 128, 128, 0.295);
+  border-radius: var(--radius-middle);
+  padding: 12px;
+}
+
+.bookNavBar {
+  margin-bottom: 12px;
+}
+
+.imgWrapper {
+  position: relative;
+  display: inline-flex;
+  border-radius: var(--radius-middle);
+  overflow: hidden;
+  padding: 5px;
+  width: 55px;
+  height: 55px;
+}
+
+.imgGlow {
+  position: absolute;
+  inset: -20%;
+  width: 140%;
+  height: 140%;
+  object-fit: cover;
+  filter: blur(24px);
+  z-index: -1;
+}
+
+.bookTitleNDescContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bookTitle {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.bookDescContainer {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.bookDesc {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* #endregion Book */
+
+/* #region Author */
+.authorList {
+  width: 55%;
+}
+.authorContainer {
+  display: flex;
+  align-content: center;
+  gap: 16px;
+  padding: 14px;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.authorContainer:not(:last-child) {
+  border-bottom: 1px solid rgba(128, 128, 128, 0.466);
+}
+.authorContainer:hover {
+  background-color: #2564eb11;
+  cursor: pointer;
+}
+.authorProfile {
+  border-radius: 99px;
+  width: 55px;
+  height: 55px;
+}
+.authorsPageMainContent {
+  border: 1px solid rgba(128, 128, 128, 0.466);
+  border-radius: var(--radius-middle);
+}
+.authorName {
+  color: var(--text-primary);
+}
+.authorsPageContainer {
+  width: 95%;
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.authorDetails {
+  border: 1px solid rgba(128, 128, 128, 0.466);
+  border-radius: var(--radius-middle);
+  padding: 24px;
+}
+
+.authorControlButtonsContainer {
+  margin-top: 14px;
+}
+
+.authorMainDetailsContainer {
+  border-top: 1px solid rgba(128, 128, 128, 0.466);
+  padding-top: 24px;
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.authorImage{
+    width: 150px;
+    height: 150px;
+    border-radius: 999px;
+}
+.authorMainDetails{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 50%;
+}
+.authorSubDetailsContainer{
+    margin-top: 14px;
+}
+.authorSubDetail{
+    display: flex;
+    gap: 250px;
+    align-items: center;
+    margin-bottom: 18px;
+}
+.authorSubDetailImageContainer{
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    width: 50px;
+}
+/* #endregion Author */
